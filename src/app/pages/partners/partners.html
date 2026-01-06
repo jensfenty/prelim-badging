@@ -1,0 +1,47 @@
+<nav class="navbar">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/partners" routerLinkActive="active">Our Partners</a>
+  <a routerLink="/about" routerLinkActive="active">About the Organization</a>
+  <a routerLink="/join-us" routerLinkActive="active">Join Us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>{{ title }}</h1>
+    <p>Collaborating with global industry leaders to drive research forward.</p>
+    <button>Become a Sponsor</button>
+  </div>
+</section>
+
+<section class="partners-section">
+  <h2>Corporate Network</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Trademark</th>
+          <th>Sponsorship</th>
+          <th>Go to Website</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let partner of partners">
+          <tr *ngIf="partner.active">
+            <td><strong>{{ partner.name }}</strong></td>
+            <td>
+              <img [src]="partner.logo" [alt]="partner.name" class="partner-logo" />
+            </td>
+            <td>
+              <span class="badge">{{ partner.level }}</span>
+            </td>
+            <td>
+              <a [href]="partner.website" target="_blank" class="site-link">Visit Official Site →</a>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</section>

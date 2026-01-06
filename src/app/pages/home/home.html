@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/partners" routerLinkActive="active">Our Partners</a>
+  <a routerLink="/about" routerLinkActive="active">About the Organization</a>
+  <a routerLink="/join-us" routerLinkActive="active">Join Us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }}</p>
+    <button class="cta-button">{{ cta }}</button>
+  </div>
+</section>
+
+<section class="conference-section">
+  <h2>Global Research Hubs</h2>
+
+  <div class="conference-grid">
+    <div class="card" *ngFor="let conf of conferences">
+      <img [src]="conf.image" [alt]="conf.country" />
+      <div class="card-body">
+        <h3>{{ conf.country }}</h3>
+        <p>{{ conf.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

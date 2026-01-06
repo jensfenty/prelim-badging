@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/partners" routerLinkActive="active">Our Partners</a>
+  <a routerLink="/about" routerLinkActive="active">About the Organization</a>
+  <a routerLink="/join-us" routerLinkActive="active">Join Us</a>
+</nav>
+
+<section class="about-hero">
+  <div class="hero-overlay">
+    <h1>{{ title }}</h1>
+    <p>{{ heroText }}</p>
+    <button class="outline-btn">Learn More</button>
+  </div>
+</section>
+
+<section class="about-content">
+  <h2>Our Mission</h2>
+  <p>
+    We believe in transparency, global cooperation, and the free exchange of talent and ideas.
+    A forum for the sharing of these technical and humanitarian discussions is provided for meetings,
+    conferences, and events.
+  </p>
+
+  <button class="gift-btn" (click)="$event.preventDefault(); onGiftClick()">
+    🎁 Click here to get a FREE Gift!
+  </button>
+
+  <p>
+    Conferences are a part of the legacy of this organization and continue today to be a catalyst for creativity.
+    We are committed to developing strategies that support and expand the conference activities throughout the world.
+  </p>
+</section>
